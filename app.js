@@ -249,7 +249,6 @@ function saveSender() {
     sender3: $("sender3").value,
     sender4: $("sender4").value,
     crossSender: $("crossSender").checked,
-    platform: $("platform").value,
   };
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
@@ -263,7 +262,6 @@ function loadSender() {
       if (typeof data[key] === "string") $(key).value = data[key];
     }
     if (typeof data.crossSender === "boolean") $("crossSender").checked = data.crossSender;
-    if (typeof data.platform === "string") $("platform").value = data.platform;
   } catch (_) {}
 }
 
