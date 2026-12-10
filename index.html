@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adresse Thermique</title><link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head>
+<body><header class="hero"><div class="wrap"><h1>Adresse Thermique</h1><p>Vos étiquettes d'expédition, prêtes à imprimer</p></div></header>
+<main class="wrap"><section class="card">
+<nav class="tabs" aria-label="Rubriques">
+<button data-tab="amazon" aria-selected="true">PDF Amazon</button>
+<button data-tab="manual" aria-selected="false">Adresse manuelle</button>
+<button data-tab="sender" aria-selected="false">Expéditeur</button></nav>
+<section data-panel="amazon"><h2>Importer un bordereau Amazon</h2><p>Une étiquette par page, avec le numéro de commande lisible en bas à droite.</p><label for="pdfFile">Bordereau PDF Amazon</label><input id="pdfFile" type="file" accept=".pdf,application/pdf"><label class="choice"><input type="radio" name="mode" value="amazon" checked> Générer depuis ce PDF</label></section>
+<section data-panel="manual" hidden><h2>Adresse du destinataire</h2><p>Collez l’adresse complète, une ligne par élément.</p><label for="manualAddress">Adresse manuelle</label><textarea id="manualAddress" rows="7" placeholder="Nom du destinataire&#10;Rue et numéro&#10;Code postal Ville"></textarea><label class="choice"><input type="radio" name="mode" value="manual"> Générer depuis cette adresse</label></section>
+<section data-panel="sender" hidden><h2>Adresse de l'expéditeur</h2><p>Ces réglages sont conservés dans ce navigateur.</p><input id="sender1" aria-label="Ligne expéditeur 1" value="Expéditeur : Entreprise Rebai"><input id="sender2" aria-label="Ligne expéditeur 2" value="Lieu dit la Planche"><input id="sender3" aria-label="Ligne expéditeur 3" value="89350 Villeneuve les genets"><input id="sender4" aria-label="Ligne expéditeur 4" value="FRANCE"><label class="choice"><input type="checkbox" id="crossSender" checked> Encadrer et barrer la zone expéditeur</label></section>
+<button id="generateBtn" class="primary">Générer le PDF d'étiquettes</button><p id="status" role="status"></p></section><p class="privacy">Le PDF reste sur votre ordinateur : le traitement s'effectue dans le navigateur.</p></main>
+<script src="app.js?v=1"></script></body></html>
